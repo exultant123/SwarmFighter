@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
+    [SerializeField] public GameObject damageNumberPrefab;
     [SerializeField] int maxHealth = 100;
     [SerializeField] Slider healthBar;
 
@@ -21,8 +22,16 @@ public class PlayerHealth : MonoBehaviour
     {
         if (IsDead) return;
 
+        int damage = amount;
+
+        GameObject go = Instantiate(damageNumberPrefab);
+        GameObject damageCanvas = GameObject.Find("DamageCanvas");
+        go.transform.SetParent(damageCanvas.transform, false); 
+        go.transform.position = transform.position + Vector3.up * 0.5f; 
+
+        go.GetComponent<DamageNumber>().Setup(damage,new Color(1f, 0.2f, 0.15f));
+
         SetHealth(health - amount);
-        if (IsDead) Debug.Log("Player died");
     }
 
     public void Heal(int amount)
