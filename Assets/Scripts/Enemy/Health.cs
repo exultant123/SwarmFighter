@@ -21,7 +21,7 @@ public class Health : MonoBehaviour
 
         int damage = amount;
         GameObject go = Instantiate(damageNumberPrefab);
-        GameObject damageCanvas = GameObject.Find("DamageCanvas");
+        GameObject damageCanvas = GameObject.Find("Damage");
         go.transform.SetParent(damageCanvas.transform, false); 
         go.transform.position = transform.position + Vector3.up * 0.5f; 
         go.GetComponent<DamageNumber>().Setup(damage, Color.white);
