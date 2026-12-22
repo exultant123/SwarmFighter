@@ -22,6 +22,10 @@ public class ShopUI : MonoBehaviour
     [SerializeField] int speedCost = 5;
     [SerializeField, Range(0f, 1f)] float speedBonus = 0.15f;
 
+    [SerializeField] PlayerShield shield;
+    [SerializeField] Button shieldButton;
+    [SerializeField] int shieldCost = 8;
+
     readonly List<(Button button, int cost)> items = new();
 
     void Awake()
@@ -39,6 +43,12 @@ public class ShopUI : MonoBehaviour
         {
             SetLabel(nextWaveButton, "Next Wave");
             nextWaveButton.onClick.AddListener(NextWave);
+        }
+
+        if (shield != null && shieldButton != null)
+        {
+            SetLabel(shieldButton, $"Shield ({shieldCost})");
+            shieldButton.onClick.AddListener(BuyShield);
         }
 
         SetOpen(false);
@@ -95,11 +105,23 @@ public class ShopUI : MonoBehaviour
     {
         if (CanBuy(cost) && materials.Spend(cost)) apply();
     }
+    void BuyShield()
+    {
+        if (shield == null || shield.IsActive) return;
 
+        if (CanBuy(shieldCost) && materials.Spend(shieldCost))
+        {
+            shield.Activate();
+            Refresh();
+        }
+    }
     void Refresh()
     {
         foreach (var (button, cost) in items)
             button.interactable = CanBuy(cost);
+        if (shieldButton != null)
+            shieldButton.interactable =
+            shield != null && !shield.IsActive && CanBuy(shieldCost); // player cant buy 2 times 
     }
 
     void NextWave()
